@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Willow Grove Family Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F7F3EA;
+    --pine:#22392E;
+    --pine-dark:#182920;
+    --gold:#B08D3F;
+    --sage:#A9C0A6;
+    --ink:#2B2620;
+    --line: rgba(34,57,46,0.15);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{-webkit-text-size-adjust:100%;}
+  body{overflow-x:hidden;}
+  body{
+    font-family:'Karla', sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    color:var(--pine);
+    line-height:1.15;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 24px;}
+
+  /* Header */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:var(--cream);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 24px;
+  }
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand-mark{
+    width:30px; height:30px; border-radius:50%;
+    background:var(--pine);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .brand-mark svg{width:16px; height:16px;}
+  .brand-name{font-family:'Fraunces', serif; font-size:1.15rem; color:var(--pine); font-weight:600;}
+  .nav-right{display:flex; align-items:center; gap:10px;}
+  .nav-links{
+    display:none; flex-direction:column; gap:4px;
+    position:absolute; top:100%; left:0; right:0;
+    background:var(--cream); border-bottom:1px solid var(--line);
+    padding:6px 24px 18px; font-size:1rem;
+  }
+  .nav-links.open{display:flex;}
+  .nav-links a{padding:12px 0; border-bottom:1px solid var(--line);}
+  .nav-links a:last-child{border-bottom:none;}
+  .nav-cta{
+    background:var(--pine); color:var(--cream);
+    padding:10px 18px; border-radius:999px;
+    font-size:0.85rem; font-weight:700; letter-spacing:0.02em;
+    white-space:nowrap;
+  }
+  .menu-btn{
+    display:flex; flex-direction:column; justify-content:center; gap:4px;
+    width:38px; height:38px; padding:8px; background:none; border:none; cursor:pointer;
+  }
+  .menu-btn span{display:block; width:100%; height:2px; background:var(--pine); border-radius:2px;}
+  @media(min-width:800px){
+    .nav-links{display:flex !important; position:static; flex-direction:row; background:none; border:none; padding:0; gap:28px;}
+    .nav-links a{padding:0; border:none;}
+    .menu-btn{display:none;}
+  }
+
+  /* Hero */
+  .hero{padding:56px 0 40px; border-bottom:1px solid var(--line);}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--sage); color:var(--pine-dark);
+    padding:6px 14px; border-radius:999px;
+    font-size:0.78rem; font-weight:700; letter-spacing:0.04em; text-transform:uppercase;
+    margin-bottom:20px;
+  }
+  .hero h1{font-size:clamp(1.7rem, 6vw, 2.4rem); max-width:14ch; margin-bottom:18px;}
+  .hero p{font-size:1.05rem; max-width:46ch; color:#4a4237; margin-bottom:28px;}
+  .btn-row{display:flex; flex-wrap:wrap; gap:12px;}
+  .btn-primary{
+    background:var(--pine); color:var(--cream);
+    padding:14px 26px; border-radius:999px; font-weight:700; font-size:0.95rem;
+  }
+  .btn-secondary{
+    border:1.5px solid var(--pine); color:var(--pine);
+    padding:13px 26px; border-radius:999px; font-weight:700; font-size:0.95rem;
+  }
+  .hero-strip{
+    margin-top:40px; display:flex; gap:24px; flex-wrap:wrap;
+    padding-top:24px; border-top:1px solid var(--line);
+    font-size:0.88rem; color:#5b5344;
+  }
+  .hero-strip strong{display:block; color:var(--pine); font-family:'Fraunces',serif; font-size:1.4rem;}
+
+  /* Branch divider - signature element */
+  .divider{
+    height:32px; width:100%;
+    background-image: repeating-linear-gradient(90deg, transparent, transparent 38px, var(--gold) 38px, var(--gold) 40px);
+    opacity:0.5;
+    margin:0;
+  }
+
+  /* Services */
+  section{padding:56px 0;}
+  .section-head{margin-bottom:32px;}
+  .section-head span{
+    font-size:0.78rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold);
+  }
+  .section-head h2{font-size:1.8rem; margin-top:8px;}
+  .cards{display:grid; grid-template-columns:1fr; gap:16px;}
+  @media(min-width:700px){ .cards{grid-template-columns:repeat(3,1fr);} }
+  .card{
+    background:#fff; border:1px solid var(--line); border-radius:16px;
+    padding:26px 22px;
+  }
+  .card .num{font-family:'Fraunces',serif; color:var(--gold); font-size:0.85rem; font-weight:600; margin-bottom:10px;}
+  .card h3{font-size:1.15rem; margin-bottom:8px;}
+  .card p{font-size:0.92rem; color:#5b5344;}
+
+  /* About / doctors */
+  .about{background:var(--pine); color:var(--cream);}
+  .about h2{color:var(--cream);}
+  .about .section-head span{color:var(--sage);}
+  .about-grid{display:grid; grid-template-columns:1fr; gap:28px; align-items:start;}
+  @media(min-width:750px){ .about-grid{grid-template-columns:1.1fr 1fr;} }
+  .about p{color:#DCE4DB; max-width:52ch; margin-bottom:16px;}
+  .team{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .team-card{
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:14px; padding:18px;
+  }
+  .team-card .avatar{
+    width:44px; height:44px; border-radius:50%; background:var(--gold);
+    margin-bottom:10px;
+  }
+  .team-card h4{font-family:'Fraunces',serif; font-size:1rem; color:#fff; margin-bottom:2px;}
+  .team-card span{font-size:0.8rem; color:var(--sage);}
+
+  /* Hours & location */
+  .info-grid{display:grid; grid-template-columns:1fr; gap:16px;}
+  @media(min-width:700px){ .info-grid{grid-template-columns:1fr 1fr;} }
+  .info-box{
+    background:#fff; border:1px solid var(--line); border-radius:16px; padding:26px;
+  }
+  .info-box h3{font-size:1.1rem; margin-bottom:14px;}
+  .hours-row{display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px dashed var(--line); font-size:0.92rem;}
+  .hours-row:last-child{border-bottom:none;}
+  .hours-row .day{font-weight:700; color:var(--pine);}
+
+  /* CTA band */
+  .cta-band{
+    background:var(--gold); color:#2B2417;
+    padding:44px 0; text-align:center;
+  }
+  .cta-band h2{color:#2B2417; font-size:1.7rem; margin-bottom:10px;}
+  .cta-band p{margin-bottom:22px; color:#3d3220;}
+  .cta-band .btn-primary{background:var(--pine-dark); color:#fff;}
+
+  footer{padding:36px 0; font-size:0.85rem; color:#6b6252; text-align:center; border-top:1px solid var(--line);}
+  footer a{color:var(--pine); font-weight:700;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#F7F3EA" stroke-width="2"><path d="M12 3c-3 3-4 6-4 9a4 4 0 0 0 8 0c0-3-1-6-4-9z"/></svg>
+      </div>
+      <span class="brand-name">Willow Grove</span>
+    </div>
+    <nav class="nav-links" id="navLinks">
+      <a href="#services" onclick="document.getElementById('navLinks').classList.remove('open')">Services</a>
+      <a href="#about" onclick="document.getElementById('navLinks').classList.remove('open')">Our Doctors</a>
+      <a href="#hours" onclick="document.getElementById('navLinks').classList.remove('open')">Hours &amp; Location</a>
+    </nav>
+    <div class="nav-right">
+      <a href="#book" class="nav-cta">Book a Visit</a>
+      <button class="menu-btn" aria-label="Open menu" onclick="document.getElementById('navLinks').classList.toggle('open')">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Accepting new patients</span>
+    <h1>Family medicine that feels like your neighbourhood, not a waiting room.</h1>
+    <p>Willow Grove is a GP practice built around one idea: healthcare works better when your doctor actually knows you. Same-week appointments, real conversations, no rush.</p>
+    <div class="btn-row">
+      <a href="#book" class="btn-primary">Request an appointment</a>
+      <a href="tel:+27114472200" class="btn-secondary">Call the surgery</a>
+    </div>
+    <div class="hero-strip">
+      <div><strong>15 min</strong>average appointment slot</div>
+      <div><strong>6</strong>GPs &amp; nurse practitioners</div>
+      <div><strong>4.9★</strong>from local patients</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <span>What we treat</span>
+      <h2>Everyday care, close to home</h2>
+    </div>
+    <div class="cards">
+      <div class="card"><div class="num">01</div><h3>General consultations</h3><p>From coughs to check-ups, book a same-week slot with a GP who reads your notes before you sit down.</p></div>
+      <div class="card"><div class="num">02</div><h3>Chronic condition care</h3><p>Ongoing management for diabetes, hypertension and asthma, with a plan you actually understand.</p></div>
+      <div class="card"><div class="num">03</div><h3>Vaccinations &amp; screening</h3><p>Flu jabs, travel vaccines and routine screening, booked in around your work day.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div>
+      <div class="section-head"><span>Meet the team</span><h2>Doctors who stay long enough to remember your name</h2></div>
+      <p>Our GPs cap their patient list on purpose — it's the only way to give proper continuity of care. Most of our patients see the same doctor at every visit.</p>
+      <a href="#book" class="btn-secondary" style="border-color:#fff; color:#fff;">Meet the full team</a>
+    </div>
+    <div class="team">
+      <div class="team-card"><div class="avatar"></div><h4>Dr. Thandeka Nkosi</h4><span>General Practice</span></div>
+      <div class="team-card"><div class="avatar"></div><h4>Dr. Pieter van der Merwe</h4><span>Family Medicine</span></div>
+      <div class="team-card"><div class="avatar"></div><h4>S. Dlamini, NP</h4><span>Nurse Practitioner</span></div>
+      <div class="team-card"><div class="avatar"></div><h4>Dr. Naledi Mahlangu</h4><span>Paediatrics-trained</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="hours">
+  <div class="wrap">
+    <div class="section-head"><span>Practical details</span><h2>Hours &amp; how to find us</h2></div>
+    <div class="info-grid">
+      <div class="info-box">
+        <h3>Opening hours</h3>
+        <div class="hours-row"><span class="day">Mon – Fri</span><span>8:00am – 6:30pm</span></div>
+        <div class="hours-row"><span class="day">Saturday</span><span>9:00am – 1:00pm</span></div>
+        <div class="hours-row"><span class="day">Sunday</span><span>Closed</span></div>
+        <div class="hours-row"><span class="day">Urgent same-day</span><span>Call before 10am</span></div>
+      </div>
+      <div class="info-box">
+        <h3>Location &amp; contact</h3>
+        <p style="margin-bottom:10px; font-size:0.92rem;">12 Grant Avenue, Parkhurst, Johannesburg</p>
+        <p style="margin-bottom:10px; font-size:0.92rem;">Free parking on-site, step-free entrance</p>
+        <p style="font-size:0.92rem;"><strong>Phone:</strong> +27 11 447 2200<br><strong>Email:</strong> hello@willowgrovepractice.co.za</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-band" id="book">
+  <div class="wrap">
+    <h2>Ready to register or book?</h2>
+    <p>New patients are welcome — registration takes about five minutes online.</p>
+    <a href="#" class="btn-primary">Book an appointment</a>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    Willow Grove Family Practice · 12 Grant Avenue, Parkhurst, Johannesburg · <a href="tel:+27114472200">+27 11 447 2200</a>
+    <br>Sample design — layout for illustration only.
+  </div>
+</footer>
+
+</body>
+</html>
